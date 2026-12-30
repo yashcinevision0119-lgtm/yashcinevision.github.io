@@ -1,49 +1,206 @@
 
+// ======================================
 // YASHCINEVISION - WEBSITE INTERACTIONS
+// ======================================
 
-// THEME SWITCHING
+
+// 1. THEME SWITCHING
 
 const themeButton = document.getElementById("themeToggle");
 
 const themes = ["dark", "vintage", "light"];
 
-let currentTheme = 0;
+let currentTheme = localStorage.getItem("yash-theme") || "dark";
 
-themeButton.addEventListener("click", function () {
+function applyTheme(theme) {
 
-    currentTheme = (currentTheme + 1) % themes.length;
+    document.body.setAttribute("data-theme", theme);
 
-    const selectedTheme = themes[currentTheme];
+    currentTheme = theme;
 
-    if (selectedTheme === "dark") {
-        document.body.removeAttribute("data-theme");
-    } else {
-        document.body.setAttribute("data-theme", selectedTheme);
+    localStorage.setItem("yash-theme", theme);
+
+    if (themeButton) {
+        themeButton.textContent =
+            theme.charAt(0).toUpperCase() + theme.slice(1) + " Theme";
     }
+}
 
-    localStorage.setItem("yashcinevision-theme", selectedTheme);
+applyTheme(currentTheme);
 
-});
+if (themeButton) {
 
-// REMEMBER USER'S THEME
+    themeButton.addEventListener("click", () => {
 
-const savedTheme = localStorage.getItem("yashcinevision-theme");
+        const currentIndex = themes.indexOf(currentTheme);
 
-if (savedTheme && themes.includes(savedTheme)) {
+        const nextIndex = (currentIndex + 1) % themes.length;
 
-    if (savedTheme === "dark") {
-        document.body.removeAttribute("data-theme");
-        currentTheme = 0;
-    } else {
-        document.body.setAttribute("data-theme", savedTheme);
-        currentTheme = themes.indexOf(savedTheme);
-    }
+        applyTheme(themes[nextIndex]);
+
+    });
 
 }
 
-// GALLERY FOUNDATION
 
-const gallery = document.getElementById("photoGallery");
+// 2. CINEMATIC LOADING SCREEN
 
-console.log("YASHCINEVISION website loaded successfully!");
-console.log("Photography gallery is ready for integration.");
+window.addEventListener("load", () => {
+
+    const loader = document.getElementById("loader");
+
+    if (loader) {
+
+        setTimeout(() => {
+
+            loader.classList.add("loader-hidden");
+
+        }, 700);
+
+    }
+
+});
+
+
+// 3. PHOTO GALLERY
+
+const photoGrid = document.getElementById("photoGrid");
+
+// Add your photograph image URLs here later.
+const photos = [];
+
+function loadGallery() {
+
+    if (!photoGrid) return;
+
+    photoGrid.innerHTML = "";
+
+    if (photos.length === 0) {
+
+        photoGrid.innerHTML = `
+            <div class="gallery-empty">
+                <p>YOUR VISUAL WORLD</p>
+                <span>Photography collection coming soon.</span>
+            </div>
+        `;
+
+        return;
+    }
+
+    photos.forEach((photo, index) => {
+
+        const image = document.createElement("img");
+
+        image.src = photo;
+        image.alt = "YASHCINEVISION photograph";
+        image.loading = "lazy";
+
+        image.classList.add("gallery-image");
+
+        image.style.animationDelay = `${index * 100}ms`;
+
+        image.addEventListener("click", () => {
+            openViewer(photo);
+        });
+
+        photoGrid.appendChild(image);
+
+    });
+
+}
+
+loadGallery();
+
+
+// 4. FULLSCREEN PHOTO VIEWER
+
+const photoViewer = document.getElementById("photoViewer");
+
+const viewerImage = document.getElementById("viewerImage");
+
+const closeViewer = document.getElementById("closeViewer");
+
+function openViewer(photo) {
+
+    if (!photoViewer || !viewerImage) return;
+
+    viewerImage.src = photo;
+
+    photoViewer.classList.add("active");
+
+    document.body.style.overflow = "hidden";
+
+}
+
+function hideViewer() {
+
+    if (!photoViewer) return;
+
+    photoViewer.classList.remove("active");
+
+    document.body.style.overflow = "";
+
+}
+
+if (closeViewer) {
+
+    closeViewer.addEventListener("click", hideViewer);
+
+}
+
+if (photoViewer) {
+
+    photoViewer.addEventListener("click", (event) => {
+
+        if (event.target === photoViewer) {
+            hideViewer();
+        }
+
+    });
+
+}
+
+document.addEventListener("keydown", (event) => {
+
+    if (event.key === "Escape") {
+        hideViewer();
+    }
+
+});
+
+
+// 5. SMOOTH REVEAL ANIMATIONS
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach((entry) => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add("visible");
+
+            observer.unobserve(entry.target);
+
+        }
+
+    });
+
+}, {
+    threshold: 0.15
+});
+
+document.querySelectorAll(
+    ".hero, .section-heading, .about-section"
+).forEach((element) => {
+
+    element.classList.add("reveal");
+
+    observer.observe(element);
+
+});
+
+
+// WEBSITE READY
+
+console.log("YASHCINEVISION is ready.");
+
