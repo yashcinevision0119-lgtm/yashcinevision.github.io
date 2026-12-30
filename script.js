@@ -72,20 +72,24 @@ const photos = [];
 function loadGallery() {
 
     if (!photoGrid) return;
-    if (photoGrid.querySelector('[data-pin-do="embedUser"]')) return;
-    photoGrid.innerHTML = "";
 
-    if (photos.length === 0) {
+    // Pinterest widget is present
+    const pinterestWidget = photoGrid.querySelector(
+        '[data-pin-do="embedUser"]'
+    );
 
-        photoGrid.innerHTML = `
-            <div class="gallery-empty">
-                <p>YOUR VISUAL WORLD</p>
-                <span>Photography collection coming soon.</span>
-            </div>
-        `;
-
+    if (pinterestWidget) {
         return;
     }
+
+    photoGrid.innerHTML = `
+        <div class="gallery-empty">
+            <p>YOUR VISUAL WORLD</p>
+            <span>Photography collection coming soon.</span>
+        </div>
+    `;
+
+}
 
     photos.forEach((photo, index) => {
 
