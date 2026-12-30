@@ -4,48 +4,119 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <meta name="theme-color" content="#101010">
+    <meta name="description" content="YASHCINEVISION — Photography through my perspective.">
+
     <title>YASHCINEVISION | Photography</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
+    <!-- LOADING SCREEN -->
+    <div class="loader" id="loader">
+        <h1>YASHCINEVISION.</h1>
+    </div>
+
+    <!-- NAVIGATION -->
     <header class="navbar">
+
         <a href="#" class="logo">YASHCINEVISION.</a>
 
-        <nav>
+        <nav class="nav-links">
             <a href="#gallery">Gallery</a>
             <a href="#about">About</a>
         </nav>
 
-        <button id="themeToggle">Change Theme</button>
+        <button id="themeToggle" class="theme-button">
+            Change Theme
+        </button>
+
     </header>
 
+
+    <!-- HERO SECTION -->
     <main>
+
         <section class="hero">
-            <p>THE WORLD THROUGH MY LENS</p>
-            <h1>Moments.<br>Captured Forever.</h1>
-            <a href="#gallery">EXPLORE GALLERY ↓</a>
+
+            <p class="eyebrow">THE WORLD THROUGH MY LENS</p>
+
+            <h1>
+                Moments.<br>
+                Captured Forever.
+            </h1>
+
+            <a href="#gallery" class="explore-link">
+                EXPLORE GALLERY ↓
+            </a>
+
         </section>
 
-        <section id="gallery" class="gallery-section">
-            <h2>SELECTED PHOTOGRAPHS</h2>
-            <div id="photoGallery" class="gallery">
-                <!-- Your photographs will appear here -->
+
+        <!-- PHOTOGRAPHY GALLERY -->
+        <section class="gallery-section" id="gallery">
+
+            <div class="section-heading">
+                <p class="eyebrow">A COLLECTION OF MOMENTS</p>
+                <h2>Selected Photographs</h2>
             </div>
+
+            <div class="photo-grid" id="photoGrid">
+
+                <!-- Photos will be loaded through JavaScript -->
+
+            </div>
+
         </section>
 
-        <section id="about" class="about">
+
+        <!-- PHOTO VIEWER -->
+        <div class="photo-viewer" id="photoViewer">
+
+            <button class="close-viewer" id="closeViewer">
+                ×
+            </button>
+
+            <img id="viewerImage" src="" alt="Selected photograph">
+
+        </div>
+
+
+        <!-- ABOUT SECTION -->
+        <section class="about-section" id="about">
+
+            <p class="eyebrow">BEHIND THE LENS</p>
+
             <h2>YASHCINEVISION</h2>
-            <p>Photography is my way of seeing the world.</p>
+
+            <p>
+                Photography is my way of seeing the world.
+            </p>
+
         </section>
+
     </main>
 
-    <footer>
-        © 2026 YASHCINEVISION
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <p>© 2026 YASHCINEVISION</p>
+
+        <p>CURIOUSITY OVER CERTAINTY.</p>
+
     </footer>
 
+
     <script src="script.js"></script>
+
 </body>
 </html>
