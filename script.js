@@ -72,7 +72,7 @@ const photos = [];
 function loadGallery() {
 
     if (!photoGrid) return;
-
+    if (photoGrid.querySelector('[data-pin-do="embedUser"]')) return;
     photoGrid.innerHTML = "";
 
     if (photos.length === 0) {
